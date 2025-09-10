@@ -1,0 +1,71 @@
+
+const speakeasy = require('speakeasy'); 
+const nodemailer = require('nodemailer'); 
+require('dotenv').config({ path: '../../.env' }); 
+
+const transporter = nodemailer.createTransport({
+  host: process.env.EMAIL_SERVICE_HOST,
+  port: parseInt(process.env.EMAIL_SERVICE_PORT || '587'),
+  secure: process.env.EMAIL_SERVICE_SECURE === 'true', 
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
+
+const otpService = {
+  /**
+   * Generates a new Time-Based One-Time Password (TOTP) secret and an OTP.
+   * @returns {{otp: string, secret: string}} The generated OTP and its base32 secret.
+   */
+  generateOtp: () => {
+    // Generates a new secret for each OTP. In a real production app,
+    // you might store a user's permanent 2FA secret in the DB (two_factor_secret)
+    // and use that to generate OTPs, then store the specific OTP's validity in Redis.
+    const secret = speakeasy.generateSecret({ length: 20 }); // Generates a random 20-byte secret
+    const otp = speakeasy.totp({
+      secret: secret.base32,
+      encoding: 'base32',
+    });
+    return { otp, secret: secret.base32 }; // Return both OTP and the secret used to verify it
+  },
+
+  /**
+   * Verifies a given OTP against a secret.
+   * @param {string} token - The OTP entered by the user.
+   * @param {string} secret - The base32 secret used to generate the OTP.
+   * @returns {boolean} True if the OTP is valid, false otherwise.
+   */
+  verifyOtp: (token, secret) => {
+    return speakeasy.totp.verify({
+      secret: secret,
+      encoding: 'base32',
+      token: token,
+      window: 1, // Allow 1 step deviation (e.g., if user's clock is slightly off)
+    });
+  },
+
+  /**
+   * Sends an OTP via email.
+   * @param {string} email - The recipient's email address.
+   * @param {string} otp - The OTP to send.
+   */
+  sendOtp: async (email, otp) => {
+    try {
+      await transporter.sendMail({
+        from: process.env.EMAIL_USER, // Sender email
+        to: email, // Recipient email
+        subject: 'Your Docmatic Two-Factor Authentication Code',
+        text: `Your two-factor authentication code is: ${otp}. This code is valid for 5 minutes. Do not share this code with anyone.`,
+        html: `<p>Your two-factor authentication code is: <strong>${otp}</strong></p><p>This code is valid for 5 minutes. Do not share this code with anyone.</p>`,
+      });
+      console.log(`[OTP Service] OTP sent successfully to ${email}`);
+    } catch (error) {
+      console.error(`[OTP Service] Failed to send OTP to ${email}:`, error);
+      // In a production app, you might log this error to a dedicated logging service
+      throw new Error('Failed to send OTP email. Please check server logs.');
+    }
+  },
+};
+
+module.exports = otpService;

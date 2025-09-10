@@ -1,0 +1,32 @@
+/* DocMatic/frontend/src/components/dashboard/CaseSummaryPanel.module.css */
+
+.panel {
+  background-color: white;
+  padding: 1.5rem; /* p-6 */
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: var(--docmatic-shadow-xl);
+  border: 1px solid #e5e7eb; /* border border-gray-200 */
+}
+
+.panelHeader {
+  font-size: 1.25rem; /* text-xl */
+  font-weight: 700; /* font-bold */
+  color: var(--docmatic-darktext); /* text-gray-900 */
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Responsive grid */
+  gap: 1rem; /* gap-4 */
+}
+
+/* Loading/Error states */
+.statusMessage {
+  text-align: center;
+  padding: 2rem; /* py-8 */
+  color: var(--docmatic-text-gray);
+}
+.errorMessage {
+  color: var(--docmatic-red-text);
+}

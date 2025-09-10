@@ -1,0 +1,125 @@
+/* DocMatic/frontend/src/pages/AdminDashboardPage.module.css */
+
+.pageContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f3f4f6; /* bg-gray-100 */
+  font-family: 'Inter', sans-serif;
+}
+
+.mainContent {
+  flex: 1 1 0%; /* flex-1 */
+  padding: 2rem; /* p-8 */
+}
+
+.dashboardGrid {
+  max-width: 80rem; /* max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  display: flex; /* Using flex-direction: column to stack sections */
+  flex-direction: column;
+  gap: 2rem; /* space-y-8 */
+}
+
+.caseSummaryCalendarRow {
+  display: grid;
+  grid-template-columns: 1fr; /* Default to single column on small screens */
+  gap: 2rem; /* gap-8 */
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+  .caseSummaryCalendarRow {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns on large screens */
+  }
+}
+
+.caseSummaryCol {
+  grid-column: span 1; /* Default span */
+}
+@media (min-width: 1024px) {
+  .caseSummaryCol {
+    grid-column: span 2; /* lg:col-span-2 */
+  }
+}
+
+.calendarCol {
+  grid-column: span 1; /* Default span */
+}
+@media (min-width: 1024px) {
+  .calendarCol {
+    grid-column: span 1; /* lg:col-span-1 */
+  }
+}
+
+.dueDefenseSummaryRow {
+  display: grid;
+  grid-template-columns: 1fr; /* Default to single column */
+  gap: 2rem; /* gap-8 */
+}
+
+@media (min-width: 1024px) {
+  .dueDefenseSummaryRow {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on large screens */
+  }
+}
+
+.userManagementSection {
+  background-color: white;
+  padding: 1.5rem; /* p-6 */
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: var(--docmatic-shadow-xl);
+  border: 1px solid #e5e7eb; /* border border-gray-200 */
+}
+
+.userManagementHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+.userManagementTitle {
+  font-size: 1.25rem; /* text-xl */
+  font-weight: 700; /* font-bold */
+  color: var(--docmatic-darktext); /* text-gray-900 */
+}
+
+/* Status messages for loading/error */
+.statusMessage {
+  text-align: center;
+  padding: 1rem;
+  color: var(--docmatic-text-gray);
+}
+.errorMessage {
+  color: var(--docmatic-red-text);
+}
+
+/* Unauthorized Access Specific Styles */
+.unauthorized {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3f4f6; /* bg-gray-100 */
+}
+
+.unauthorized .alertError { /* Re-using alert-error from global */
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--docmatic-shadow-md);
+  text-align: center;
+}
+
+.unauthorized .alertTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.unauthorized .btnPrimary {
+  margin-top: 1rem;
+  display: inline-flex; /* To make it auto-width */
+  width: auto;
+  padding: 0.5rem 1rem;
+}

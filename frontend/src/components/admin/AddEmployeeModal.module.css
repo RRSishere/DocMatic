@@ -1,0 +1,119 @@
+/* DocMatic/frontend/src/components/admin/AddEmployeeModal.module.css */
+
+.modalBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* Ensure it's on top of other content */
+}
+
+.modalContent {
+  background-color: white;
+  padding: 2rem; /* p-8 */
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: var(--docmatic-shadow-xl);
+  width: 100%;
+  max-width: 32rem; /* max-w-lg */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* space-y-6 */
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--docmatic-border-gray);
+  padding-bottom: 1rem; /* pb-4 */
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+.modalTitle {
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: 700; /* font-bold */
+  color: var(--docmatic-darktext);
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--docmatic-text-gray);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.closeButton:hover {
+  color: var(--docmatic-darktext);
+}
+
+.formGroup {
+  margin-bottom: 1rem; /* space-y-4 */
+}
+
+.formLabel {
+  display: block;
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  color: var(--docmatic-text-gray);
+  margin-bottom: 0.25rem; /* mb-1 */
+}
+
+.inputField {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--docmatic-border-gray);
+  border-radius: 0.375rem;
+  box-shadow: var(--docmatic-shadow-sm);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  box-sizing: border-box;
+}
+.inputField:focus {
+  outline: none;
+  border-color: var(--docmatic-blue);
+  box-shadow: 0 0 0 1px var(--docmatic-blue);
+}
+
+.alertError {
+  background-color: var(--docmatic-red-light);
+  border: 1px solid var(--docmatic-red-border);
+  color: var(--docmatic-red-text);
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  margin-top: 1rem;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem; /* space-x-4 */
+  margin-top: 1.5rem; /* mt-6 */
+}
+
+.btnPrimary { /* Re-using primary button styles */
+  display: flex; justify-content: center; align-items: center;
+  padding: 0.5rem 1rem; border: 1px solid transparent; border-radius: 0.375rem;
+  box-shadow: var(--docmatic-shadow-sm); font-size: 0.875rem; font-weight: 500;
+  color: white; background-color: var(--docmatic-blue);
+  transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; cursor: pointer;
+}
+.btnPrimary:hover { background-color: var(--docmatic-darkblue); }
+.btnPrimary:disabled { opacity: 0.6; cursor: not-allowed; background-color: var(--docmatic-blue); }
+
+.btnSecondary { /* Re-using secondary button styles */
+  display: flex; justify-content: center; align-items: center;
+  padding: 0.5rem 1rem; border: 1px solid var(--docmatic-border-gray); border-radius: 0.375rem;
+  box-shadow: var(--docmatic-shadow-sm); font-size: 0.875rem; font-weight: 500;
+  color: var(--docmatic-blue); background-color: white;
+  transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; cursor: pointer;
+}
+.btnSecondary:hover { background-color: var(--docmatic-lightgray); }
+.btnSecondary:disabled { opacity: 0.6; cursor: not-allowed; color: #9ca3af; background-color: #f3f4f6; }

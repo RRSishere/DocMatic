@@ -1,0 +1,135 @@
+// DocMatic/backend/src/models/init-associations.js
+const sequelize = require('../../Config/db'); // Ensure correct path for db.js
+
+// Import ALL models
+const User = require('./User');
+const Role = require('./Role');
+const Auth = require('./Auth');
+const Employee = require('./Employee');
+const Team = require('./Team');
+const Insurer = require('./Insurer');
+const Claimant = require('./Claimant');
+const Arbitrator = require('./Arbitrator');
+const Case = require('./Case');
+const Document = require('./Document');
+const DP = require('./DP');
+const Award = require('./Award');
+const Note = require('./Note');
+const CaseStatusHistory = require('./CaseStatusHistory');
+const Notification = require('./Notification');
+const Log = require('./Log');
+const CalendarEvent = require('./CalendarEvent');
+const CaseUser = require('./CaseUser');
+const TeamMember = require('./TeamMember');
+const DPDocument = require('./DPDocument');
+const DPClaimantVerification = require('./DPClaimantVerification');
+
+
+function initAssociations() {
+   User.belongsTo(Role, { foreignKey: 'role_id', as: 'role' });
+    Role.hasMany(User, { foreignKey: 'role_id', as: 'users' });
+
+    Auth.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
+    User.hasOne(Auth, { foreignKey: 'user_id', as: 'auth' });
+
+    // --- User Type Profiles ---
+     Employee.belongsTo(User, { foreignKey: 'user_id', as: 'userAccount' });
+    User.hasOne(Employee, { foreignKey: 'user_id', as: 'employeeProfile' });
+
+    Insurer.belongsTo(User, { foreignKey: 'user_id', as: 'representativeUser' });
+    User.hasOne(Insurer, { foreignKey: 'user_id', as: 'representedInsurer' });
+
+    // FIX: Ensure Claimant has a belongsTo User association with 'userAccount' alias
+    Claimant.belongsTo(User, { foreignKey: 'user_id', as: 'userAccount' });
+    User.hasOne(Claimant, { foreignKey: 'user_id', as: 'claimantProfile' });
+
+    Arbitrator.belongsTo(User, { foreignKey: 'user_id', as: 'userAccount' });
+    User.hasOne(Arbitrator, { foreignKey: 'user_id', as: 'arbitratorProfile' });
+    // --- Team Relationships ---
+    Team.belongsTo(Employee, { foreignKey: 'owner_id', as: 'owner' });
+    Employee.hasMany(Team, { foreignKey: 'owner_id', as: 'ownedTeams' });
+
+    // TeamMember (Junction for Team-User)
+    Team.belongsToMany(User, { through: TeamMember, foreignKey: 'team_id', otherKey: 'user_id', as: 'members' });
+    User.belongsToMany(Team, { through: TeamMember, foreignKey: 'user_id', otherKey: 'team_id', as: 'teams' });
+    TeamMember.belongsTo(Team, { foreignKey: 'team_id' });
+    TeamMember.belongsTo(User, { foreignKey: 'user_id' });
+
+
+    // --- Case Relationships ---
+    Case.belongsTo(Insurer, { foreignKey: 'insurer_id', as: 'insurer' });
+    Insurer.hasMany(Case, { foreignKey: 'insurer_id', as: 'cases' });
+
+    Case.belongsTo(Claimant, { foreignKey: 'injured_party_id', as: 'injuredParty' });
+    Claimant.hasMany(Case, { foreignKey: 'injured_party_id', as: 'cases' });
+
+    Case.belongsTo(Team, { foreignKey: 'team_id', as: 'assignedTeam' }); // Alias for assigned team
+    Team.hasMany(Case, { foreignKey: 'team_id', as: 'casesAssignedToTeam' }); // Unique alias
+
+    Case.belongsTo(Arbitrator, { foreignKey: 'arbitrator_id', as: 'arbitrator' });
+    Arbitrator.hasMany(Case, { foreignKey: 'arbitrator_id', as: 'casesArbitrated' }); // Unique alias
+
+    // CaseUser (Junction for Case-User involvement)
+    Case.belongsToMany(User, { through: CaseUser, foreignKey: 'case_id', otherKey: 'user_id', as: 'involvedUsers' }); // This is the one you want
+    User.belongsToMany(Case, { through: CaseUser, foreignKey: 'user_id', otherKey: 'case_id', as: 'involvedCases' });
+    CaseUser.belongsTo(Case, { foreignKey: 'case_id' });
+    CaseUser.belongsTo(User, { foreignKey: 'user_id' });
+
+
+    // --- Document Relationships ---
+    Document.belongsTo(Case, { foreignKey: 'case_id', as: 'case' });
+    Case.hasMany(Document, { foreignKey: 'case_id', as: 'documents' });
+    Document.belongsTo(User, { foreignKey: 'uploaded_by_user_id', as: 'uploader' });
+    User.hasMany(Document, { foreignKey: 'uploaded_by_user_id', as: 'uploadedDocuments' });
+    Document.belongsTo(User, { foreignKey: 'requested_by_user_id', as: 'requester' });
+    User.hasMany(Document, { foreignKey: 'requested_by_user_id', as: 'requestedDocuments' });
+    Document.belongsTo(User, { foreignKey: 'assigned_to_user_id', as: 'assignee' });
+    User.hasMany(Document, { foreignKey: 'assigned_to_user_id', as: 'assignedDocuments' });
+
+
+    // --- Defense Package (DP) Relationships ---
+    DP.belongsTo(User, { foreignKey: 'created_by_user_id', as: 'creator' });
+    User.hasMany(DP, { foreignKey: 'created_by_user_id', as: 'createdDPs' });
+    DP.belongsTo(Case, { foreignKey: 'case_id', as: 'case' });
+    Case.hasMany(DP, { foreignKey: 'case_id', as: 'defensePackages' });
+
+    // DPDocument (Junction for DP-Document)
+    DP.belongsToMany(Document, { through: DPDocument, foreignKey: 'dp_id', otherKey: 'document_id', as: 'includedDocuments' });
+    Document.belongsToMany(DP, { through: DPDocument, foreignKey: 'document_id', otherKey: 'dp_id', as: 'partOfDefensePackages' });
+    DPDocument.belongsTo(DP, { foreignKey: 'dp_id' });
+    DPDocument.belongsTo(Document, { foreignKey: 'document_id' });
+
+    // DPClaimantVerification
+    DPClaimantVerification.belongsTo(DP, { foreignKey: 'dp_id', as: 'defensePackage' });
+    DP.hasOne(DPClaimantVerification, { foreignKey: 'dp_id', as: 'claimantVerification' }); // One-to-one
+    DPClaimantVerification.belongsTo(User, { foreignKey: 'claimant_user_id', as: 'claimantUser' });
+    User.hasMany(DPClaimantVerification, { foreignKey: 'claimant_user_id', as: 'dpVerifications' });
+
+
+    // --- Other Table Relationships ---
+    Award.belongsTo(Case, { foreignKey: 'case_id', as: 'case' });
+    Case.hasMany(Award, { foreignKey: 'case_id', as: 'awards' });
+
+    Note.belongsTo(Case, { foreignKey: 'case_id', as: 'case' });
+    Case.hasMany(Note, { foreignKey: 'case_id', as: 'notes' });
+    Note.belongsTo(User, { foreignKey: 'user_id', as: 'author' });
+    User.hasMany(Note, { foreignKey: 'user_id', as: 'notes' });
+
+    CaseStatusHistory.belongsTo(Case, { foreignKey: 'case_id', as: 'case' });
+    Case.hasMany(CaseStatusHistory, { foreignKey: 'case_id', as: 'statusHistory' });
+    CaseStatusHistory.belongsTo(User, { foreignKey: 'changed_by_user_id', as: 'changer' });
+    User.hasMany(CaseStatusHistory, { foreignKey: 'changed_by_user_id', as: 'statusChanges' });
+
+    Notification.belongsTo(User, { foreignKey: 'user_id', as: 'recipient' });
+    User.hasMany(Notification, { foreignKey: 'user_id', as: 'notifications' });
+
+    Log.belongsTo(User, { foreignKey: 'user_id', as: 'actor' });
+    User.hasMany(Log, { foreignKey: 'user_id', as: 'logs' });
+
+    CalendarEvent.belongsTo(Case, { foreignKey: 'case_id', as: 'case' });
+    Case.hasMany(CalendarEvent, { foreignKey: 'case_id', as: 'calendarEvents' });
+    CalendarEvent.belongsTo(User, { foreignKey: 'created_by_user_id', as: 'creator' });
+    User.hasMany(CalendarEvent, { foreignKey: 'created_by_user_id', as: 'createdCalendarEvents' });
+}
+
+module.exports = initAssociations;

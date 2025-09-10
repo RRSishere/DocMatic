@@ -1,0 +1,96 @@
+/* DocMatic/frontend/src/components/auth/LoginForm.module.css */
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* space-y-6 */
+}
+
+.alertError {
+  background-color: var(--docmatic-red-light);
+  border: 1px solid var(--docmatic-red-border);
+  color: var(--docmatic-red-text);
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  position: relative;
+}
+
+.formLabel {
+  display: block;
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  color: var(--docmatic-text-gray);
+  margin-bottom: 0.25rem; /* mb-1 */
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.inputField {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem; /* py-2 px-3 */
+  margin-top: 0.25rem; /* mt-1 */
+  border: 1px solid var(--docmatic-border-gray);
+  border-radius: 0.375rem; /* rounded-md */
+  box-shadow: var(--docmatic-shadow-sm);
+  font-size: 0.875rem; /* sm:text-sm */
+  line-height: 1.25rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  box-sizing: border-box; /* Crucial for consistent width */
+  padding-right: 2.5rem; /* Space for eye icon */
+}
+.inputField:focus {
+  outline: none;
+  border-color: var(--docmatic-blue);
+  box-shadow: 0 0 0 1px var(--docmatic-blue);
+}
+
+.inputFieldPasswordToggle {
+  padding-right: 2.5rem; /* pr-10 */
+}
+
+.passwordToggleBtn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  padding-right: 0.75rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #6b7280;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.termsConditions {
+  font-size: 0.875rem; /* text-sm */
+}
+
+/* Buttons */
+.btnPrimary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  box-shadow: var(--docmatic-shadow-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: white;
+  background-color: var(--docmatic-blue);
+  transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  cursor: pointer;
+}
+.btnPrimary:hover { background-color: var(--docmatic-darkblue); }
+.btnPrimary:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.5), 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+.btnPrimary:disabled { opacity: 0.6; cursor: not-allowed; background-color: var(--docmatic-blue); }

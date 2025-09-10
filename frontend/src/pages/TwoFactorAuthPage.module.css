@@ -1,0 +1,74 @@
+/* DocMatic/frontend/src/pages/TwoFactorAuthPage.module.css */
+
+/* --- Page Specific Layouts (Similar to LoginPage for consistency) --- */
+.loginPageContainer {
+  min-height: 100vh;
+  display: flex;
+  font-family: 'Inter', sans-serif;
+}
+
+.loginPageLeftSection {
+  display: none; /* Hidden by default */
+  width: 50%;
+  background-size: cover;
+  background-position: center;
+  /* This will be overridden by the inline style from the React component */
+  background-color: #343a40; /* Fallback or default solid color */
+}
+
+@media (min-width: 1024px) { /* Corresponds to Tailwind's 'lg' breakpoint */
+  .loginPageLeftSection {
+    display: flex; /* Show on large screens */
+  }
+}
+
+.loginPageRightSection {
+  flex: 1 1 0%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  padding: 2rem; /* p-8 */
+}
+
+@media (min-width: 1024px) {
+  .loginPageRightSection {
+    padding: 3rem; /* lg:p-12 */
+  }
+}
+
+.loginCard {
+  max-width: 28rem; /* max-w-md */
+  width: 100%;
+  padding: 2rem; /* p-8 */
+  background-color: white;
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: var(--docmatic-shadow-xl); /* Using CSS variable from :root in index.css */
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; /* space-y-8, using gap for modern CSS */
+}
+
+.logoContainer {
+  display: flex;
+  justify-content: center;
+}
+
+.docmaticLogo {
+  height: 4rem; /* h-16 */
+  width: auto;
+  border-radius: 9999px; /* rounded-full */
+}
+
+.mainHeading {
+  margin-top: 1.5rem; /* mt-6 */
+  text-align: center;
+  font-size: 1.875rem; /* text-3xl */
+  font-weight: 800; /* font-extrabold */
+  color: var(--docmatic-darktext); /* Using CSS variable */
+}
+
+/* Re-using general styles defined in index.css or LoginForm.module.css */
+/* For example, .text-center, .text-sm, .text-gray-600, .space-y-6, .alert-error,
+   .otp-input-group, .otp-input-field, .otp-timer, .otp-buttons-group,
+   .btn-primary, .btn-secondary are expected to be available globally or from OtpInput.module.css */

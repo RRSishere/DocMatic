@@ -1,0 +1,301 @@
+/* DocMatic/frontend/src/pages/CalendarPage.module.css */
+
+.pageContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f3f4f6; /* bg-gray-100 */
+  font-family: 'Inter', sans-serif;
+}
+
+.mainContent {
+  flex: 1 1 0%; /* flex-1 */
+  padding: 2rem; /* p-8 */
+  max-width: 80rem; /* max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem; /* mb-6 */
+}
+
+.calendarTitle {
+  font-size: 1.875rem; /* text-3xl */
+  font-weight: 700; /* font-bold */
+  color: var(--docmatic-darktext);
+}
+
+.headerActions {
+  display: flex;
+  gap: 0.5rem; /* space-x-2 */
+}
+
+.headerBtn {
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+  border-radius: 0.375rem; /* rounded-md */
+  background-color: #f3f4f6; /* bg-gray-100 */
+  color: var(--docmatic-text-gray);
+  transition: background-color 0.15s ease-in-out;
+  border: none;
+  cursor: pointer;
+}
+.headerBtn:hover { background-color: #e5e7eb; }
+.headerBtn.active {
+  background-color: var(--docmatic-blue);
+  color: white;
+}
+
+.addEventBtn {
+  background-color: var(--docmatic-blue);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease-in-out;
+  border: none;
+  cursor: pointer;
+}
+.addEventBtn:hover { background-color: var(--docmatic-darkblue); }
+
+/* --- Calendar Grid Container (Main Layout for Calendar + Agenda) --- */
+.calendarGridContainer {
+  display: grid;
+  grid-template-columns: 1fr; /* Default: single column on small screens */
+  gap: 2rem; /* gap-8 */
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+  .calendarGridContainer {
+    grid-template-columns: 1fr 0.4fr; /* Main calendar (left) and agenda sidebar (right) */
+  }
+}
+
+.mainCalendar {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--docmatic-shadow-xl);
+  border: 1px solid #e5e7eb;
+}
+
+.monthNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.navButton {
+  padding: 0.25rem;
+  border-radius: 9999px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+}
+.navButton:hover { background-color: #f3f4f6; }
+
+.navIcon { height: 1.5rem; width: 1.5rem; color: var(--docmatic-text-gray); }
+
+.monthYearText {
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: 600;
+  color: var(--docmatic-darktext);
+}
+
+.daysOfWeekHeader {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+
+.dayCell {
+  padding: 0.5rem;
+  height: 5rem; /* Fixed height for day cells */
+  text-align: right;
+  font-size: 0.875rem;
+  position: relative;
+  border: 1px solid #e5e7eb; /* subtle border for cells */
+  border-radius: 0.375rem;
+  color: var(--docmatic-darktext);
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+  overflow: hidden; /* Hide overflowing event titles */
+}
+.dayCell:hover:not(.emptyDayCell) { background-color: #f9fafb; }
+
+.emptyDayCell {
+  background-color: #f9fafb; /* bg-gray-50 */
+  color: #9ca3af;
+  cursor: default;
+}
+
+.dayNumber { /* Style for the day number itself */
+  display: block;
+  font-size: 1rem; /* text-base */
+  font-weight: 600;
+  color: var(--docmatic-darktext);
+  text-align: right;
+  padding-right: 0.25rem; /* Small padding */
+}
+
+.todayCell {
+  background-color: var(--docmatic-blue);
+  color: white;
+  font-weight: 700;
+}
+.todayCell .dayNumber { /* Day number color for today cell */
+  color: white;
+}
+
+.selectedCell { /* NEW: Style for selected day */
+  background-color: #bfdbfe; /* bg-blue-200 */
+  color: var(--docmatic-blue);
+  font-weight: 700;
+}
+.selectedCell .dayNumber { /* Day number color for selected cell */
+  color: var(--docmatic-blue);
+}
+
+
+.eventTitle {
+  display: block;
+  font-size: 0.75rem; /* text-xs */
+  color: #4f46e5; /* indigo-600 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.25rem;
+  text-align: left; /* Align event titles to left */
+  padding-left: 0.25rem; /* Small padding */
+}
+.todayCell .eventTitle, .selectedCell .eventTitle {
+  color: white; /* Event title color for today/selected cell */
+}
+
+
+.moreEventsIndicator {
+  font-size: 0.625rem; /* text-xs */
+  color: #6b7280;
+  margin-top: 0.25rem;
+  text-align: left;
+  padding-left: 0.25rem; /* Small padding */
+}
+.todayCell .moreEventsIndicator, .selectedCell .moreEventsIndicator {
+  color: white; /* More events indicator color for today/selected cell */
+}
+
+
+/* --- Today's Agenda Sidebar --- */
+.agendaSidebar {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--docmatic-shadow-xl);
+  border: 1px solid #e5e7eb;
+  display: flex; /* Make it flex to stack content */
+  flex-direction: column;
+}
+
+.agendaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.agendaTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--docmatic-darktext);
+}
+
+.agendaDate {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.addEventBtnSidebar { /* Specific style for sidebar add event button */
+  background-color: var(--docmatic-blue);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease-in-out;
+  border: none;
+  cursor: pointer;
+  display: flex; /* For icon+text alignment */
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1rem; /* Add some space */
+}
+.addEventBtnSidebar:hover { background-color: var(--docmatic-darkblue); }
+
+.agendaEventList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem; /* space-y-3 */
+  margin-top: 1rem; /* Space between header and list */
+}
+
+.agendaEventCard {
+  background-color: #f8fafc; /* bg-gray-50 */
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--docmatic-shadow-sm);
+}
+
+.agendaEventIcon {
+  height: 1.5rem; /* h-6 */
+  width: 1.5rem; /* w-6 */
+  color: #4f46e5; /* indigo-600 */
+  margin-right: 0.5rem;
+}
+
+.agendaEventDetails {
+  flex-grow: 1;
+}
+
+.agendaEventTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--docmatic-darktext);
+}
+
+.agendaEventTime {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.agendaEventCount { /* For count on agenda card */
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4f46e5; /* indigo-600 */
+}
+
+/* Loading/Error states */
+.statusMessage {
+  text-align: center;
+  padding: 1rem;
+  color: var(--docmatic-text-gray);
+}
+.errorMessage {
+  color: var(--docmatic-red-text);
+}

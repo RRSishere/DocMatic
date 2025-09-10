@@ -1,0 +1,86 @@
+/* DocMatic/frontend/src/components/admin/UserManagementTable.module.css */
+
+.tableWrapper {
+  overflow-x: auto; /* For horizontal scrolling on small screens */
+  position: relative;
+  box-shadow: var(--docmatic-shadow-sm); /* sm:rounded-lg (simplified) */
+  border-radius: 0.5rem; /* sm:rounded-lg */
+}
+
+.table {
+  width: 100%;
+  font-size: 0.875rem; /* text-sm */
+  text-align: left;
+  color: #6b7280; /* text-gray-500 */
+  border-collapse: collapse; /* Ensure borders collapse */
+}
+
+.tableHead {
+  font-size: 0.75rem; /* text-xs */
+  color: var(--docmatic-text-gray); /* text-gray-700 */
+  text-transform: uppercase;
+  background-color: #f9fafb; /* bg-gray-50 */
+}
+
+.tableHeadTh {
+  padding: 0.75rem 1.5rem; /* py-3 px-6 */
+  white-space: nowrap; /* Prevent wrapping in headers */
+}
+
+.tableHeadTh svg { /* For sort icon */
+  display: inline;
+  height: 0.75rem; /* h-3 */
+  width: 0.75rem; /* w-3 */
+  margin-left: 0.25rem; /* ml-1 */
+  vertical-align: middle;
+}
+
+.tableBody tr {
+  background-color: white;
+  border-bottom: 1px solid #e5e7eb; /* border-b */
+}
+.tableBody tr:hover {
+  background-color: #f9fafb; /* hover:bg-gray-50 */
+}
+
+.tableBodyTd {
+  padding: 1rem 1.5rem; /* py-4 px-6 */
+  font-size: 0.875rem;
+  color: var(--docmatic-darktext); /* font-medium text-gray-900 */
+  white-space: nowrap; /* Prevent wrapping in cells */
+}
+
+.tableBodyTd.link {
+  color: var(--docmatic-blue);
+  font-weight: 500;
+  text-decoration: none;
+}
+.tableBodyTd.link:hover {
+  text-decoration: underline;
+}
+
+/* Specific button styles for actions within the table */
+.actionButton {
+  font-weight: 500; /* font-medium */
+  color: var(--docmatic-blue);
+  text-decoration: underline;
+  margin-right: 0.75rem; /* mr-3 */
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.actionButton:hover {
+  color: var(--docmatic-darkblue);
+}
+
+.deleteButton {
+  font-weight: 500;
+  color: #dc2626; /* text-red-600 */
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.deleteButton:hover {
+  color: #b91c1c; /* hover:text-red-700 */
+}
